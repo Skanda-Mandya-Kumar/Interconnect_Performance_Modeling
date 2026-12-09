@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(InterconnectModel LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_executable(simulator cpp/main.cpp)
+add_executable(replay_test cpp/test.cpp)
+enable_testing()
+add_test(NAME replay COMMAND replay_test)
