@@ -1,0 +1,5 @@
+time_ns,uid,source,destination,kind,payload,domain,priority,service_ns,deadline_ns
+0,0,cpu,mem,read,64,0,2,10,100
+5,1,gpu,mem,write,256,1,0,20,200
+10,2,cpu,mem,read,64,0,2,10,100
+15,3,npu,mem,read,512,2,1,30,300
