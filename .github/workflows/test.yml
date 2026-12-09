@@ -1,0 +1,10 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure
+      - run: python3 -m unittest discover -s python -v
+      - run: python3 python/main.py workloads/example.csv --sweep > /tmp/spec.json
