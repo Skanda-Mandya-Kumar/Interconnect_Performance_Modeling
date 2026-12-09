@@ -1,0 +1,3 @@
+# Trace schema
+CSV timestamps, service times and relative deadlines are integer nanoseconds. UID is globally unique. Source and destination are endpoint labels; domain is a source-local ordering identifier. Payload is logical data bytes; priority is higher-is-more-urgent. Zero deadline means no deadline. Read, write, atomic, snoop and barrier are abstract transaction classes, not protocol opcodes.
+Each transaction expands into a request and response with a 16-byte assumed header. The trace represents offered arrivals, not observed handshakes. Service time is externally supplied, not inferred from timestamps. Ordering requirements must be supplied by the architect, not inferred from absence of violations.
