@@ -2,9 +2,9 @@ from itertools import product
 from dataclasses import asdict
 from config import Config
 from replay import replay
-def sweep(trace,target_ns=250,min_gbs=0):
+def sweep(trace,target_ns=250,min_gbs=0,allowed_ordering=("per_id",)):
     rows=[]
-    for w,f,c,b,o in product((64,128,256,512),(1,2),(8,32),(8,32),("strict","per_id","relaxed")):
+    for w,f,c,b,o in product((64,128,256,512),(1,2),(8,32),(8,32),allowed_ordering):
         cfg=Config(w,f,5,c,b,o)
         m=replay(trace,cfg)
         # Proxy only; no technology-specific PPA claim.
